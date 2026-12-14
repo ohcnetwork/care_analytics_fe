@@ -18,7 +18,11 @@ export default defineConfig({
         "react-dom",
         "react-i18next",
         "@tanstack/react-query",
-        "raviger",
+        // One router instance: CARE 3.1 replaced raviger with TanStack Router,
+        // and the plugin reads the host router's context.
+        "@tanstack/react-router",
+        // Shared by CARE 3.1, so `toast()` reaches the host's <Toaster />.
+        "sonner",
       ],
     }),
     tailwindcss(),
@@ -51,8 +55,24 @@ export default defineConfig({
     },
   },
   resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "./src"),
-    },
+    alias: [
+      // CommonJS `require("react")` is not shared through federation; these
+      // ES versions import CARE's React instead (see `src/lib/shims`).
+      {
+        find: /^use-sync-external-store\/shim\/with-selector(\.js)?$/,
+        replacement: path.resolve(
+          __dirname,
+          "./src/lib/shims/useSyncExternalStoreWithSelector.ts"
+        ),
+      },
+      {
+        find: /^use-sync-external-store\/shim(\/index\.js)?$/,
+        replacement: path.resolve(
+          __dirname,
+          "./src/lib/shims/useSyncExternalStore.ts"
+        ),
+      },
+      { find: "@", replacement: path.resolve(__dirname, "./src") },
+    ],
   },
 });

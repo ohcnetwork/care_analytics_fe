@@ -3,7 +3,7 @@ import { AnalyticsContextType } from "@/types/analyticsConfig";
 import analyticsConfigApi from "@/types/analyticsConfigApi";
 import { useQuery } from "@tanstack/react-query";
 import { type ClassValue, clsx } from "clsx";
-import { QueryParam } from "raviger";
+import { QueryParam } from "@/lib/queryParams";
 import { twMerge } from "tailwind-merge";
 
 export function cn(...inputs: ClassValue[]) {
@@ -28,7 +28,7 @@ export const useAnalyticsConfigList = ({
     queryFn: query.debounced(analyticsConfigApi.listAnalytics, {
       queryParams: {
         limit: resultsPerPage,
-        offset: ((qParams.page ?? 1) - 1) * resultsPerPage,
+        offset: (Number(qParams.page ?? 1) - 1) * resultsPerPage,
         name: qParams.name,
         context_type: contextType,
       },
