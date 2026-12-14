@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { navigate } from "raviger";
+import { useLocation, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useTranslation } from "@/hooks/useTranslation";
 import { toast } from "sonner";
@@ -26,6 +26,8 @@ export default function AnalyticsViewer({
   analyticsConfigId,
 }: AnalyticsViewerProps) {
   const { t } = useTranslation();
+  const navigate = useNavigate();
+  const pathname = useLocation({ select: (location) => location.pathname });
   const [analyticsUrl, setAnalyticsUrl] = useState<string | null>(null);
 
   // Fetch the analytics config details
@@ -59,7 +61,9 @@ export default function AnalyticsViewer({
   }, [config, contextId]);
 
   const handleBack = () => {
-    navigate("../analytics");
+    // Every viewer route ends in `…/analytics/:analyticsConfigId`; the list
+    // is its parent (`…/analytics`).
+    navigate({ to: pathname.replace(/\/[^/]+\/?$/, "") });
   };
 
   const handleRefresh = () => {
@@ -72,7 +76,7 @@ export default function AnalyticsViewer({
   if (isLoadingConfig) {
     return (
       <Page title={t("analytics")} hideTitleOnPage>
-        <div className="container mx-auto px-4 py-6">
+        <div className="container mx-auto py-6">
           <FormSkeleton rows={8} />
         </div>
       </Page>
@@ -82,7 +86,7 @@ export default function AnalyticsViewer({
   if (!config) {
     return (
       <Page title={t("analytics")} hideTitleOnPage>
-        <div className="container mx-auto px-4 py-6">
+        <div className="container mx-auto py-6">
           <Card className="p-8 text-center">
             <CareIcon
               icon="l-exclamation-circle"
@@ -106,7 +110,7 @@ export default function AnalyticsViewer({
 
   return (
     <Page title={config.name} hideTitleOnPage>
-      <div className="h-screen flex flex-col">
+      <div className="h-screen flex flex-col gap-4">
         <div className="bg-white border-b px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Button variant="outline" size="sm" onClick={handleBack}>

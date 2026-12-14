@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { navigate } from "raviger";
+import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "@/hooks/useTranslation";
@@ -46,6 +46,7 @@ interface AnalyticsConfigFormProps {
 export default function AnalyticsConfigForm({ id }: AnalyticsConfigFormProps) {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
   const isEditing = Boolean(id);
   const [handlerArgsJson, setHandlerArgsJson] = useState("{}");
   const [contextMappingJson, setContextMappingJson] = useState("{}");
@@ -107,7 +108,7 @@ export default function AnalyticsConfigForm({ id }: AnalyticsConfigFormProps) {
     onSuccess: () => {
       toast.success(t("analytics_config_created_successfully"));
       queryClient.invalidateQueries({ queryKey: ["analyticsConfig"] });
-      navigate("/admin/analytics_config");
+      navigate({ to: "/admin/analytics_config" });
     },
     onError: () => {
       toast.error(t("analytics_config_creation_failed"));
@@ -121,7 +122,7 @@ export default function AnalyticsConfigForm({ id }: AnalyticsConfigFormProps) {
     onSuccess: () => {
       toast.success(t("analytics_config_updated_successfully"));
       queryClient.invalidateQueries({ queryKey: ["analyticsConfig"] });
-      navigate("/admin/analytics_config");
+      navigate({ to: "/admin/analytics_config" });
     },
     onError: () => {
       toast.error(t("analytics_config_update_failed"));
@@ -160,7 +161,7 @@ export default function AnalyticsConfigForm({ id }: AnalyticsConfigFormProps) {
   if (isEditing && isLoadingConfig) {
     return (
       <Page title={t("analytics_config")} hideTitleOnPage>
-        <div className="container mx-auto px-4 py-6 max-w-3xl">
+        <div className="container mx-auto py-6 max-w-3xl">
           <FormSkeleton rows={8} />
         </div>
       </Page>
@@ -169,7 +170,7 @@ export default function AnalyticsConfigForm({ id }: AnalyticsConfigFormProps) {
 
   return (
     <Page title={t("analytics_config")} hideTitleOnPage>
-      <div className="container mx-auto px-4 py-6 max-w-3xl">
+      <div className="container mx-auto py-6 max-w-3xl">
         <div className="mb-6">
           <h1 className="text-2xl font-bold text-gray-700">
             {isEditing
@@ -234,7 +235,7 @@ export default function AnalyticsConfigForm({ id }: AnalyticsConfigFormProps) {
                     disabled={isLoading}
                   >
                     <FormControl>
-                      <SelectTrigger ref={field.ref}>
+                      <SelectTrigger ref={field.ref} className="w-full">
                         <SelectValue placeholder={t("select_handler")} />
                       </SelectTrigger>
                     </FormControl>
@@ -280,7 +281,7 @@ export default function AnalyticsConfigForm({ id }: AnalyticsConfigFormProps) {
                     disabled={isLoading}
                   >
                     <FormControl>
-                      <SelectTrigger ref={field.ref}>
+                      <SelectTrigger ref={field.ref} className="w-full">
                         <SelectValue placeholder={t("select_context_type")} />
                       </SelectTrigger>
                     </FormControl>
@@ -337,7 +338,7 @@ export default function AnalyticsConfigForm({ id }: AnalyticsConfigFormProps) {
               <Button
                 type="button"
                 variant="outline"
-                onClick={() => navigate("/admin/analytics_config")}
+                onClick={() => navigate({ to: "/admin/analytics_config" })}
                 disabled={isLoading}
               >
                 {t("cancel")}

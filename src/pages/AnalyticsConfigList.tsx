@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useNavigate } from "@tanstack/react-router";
 import { Archive, Pencil, PlusIcon, Search } from "lucide-react";
 import { useState } from "react";
-import { useNavigate } from "raviger";
 import { useTranslation } from "@/hooks/useTranslation";
 
 import CareIcon from "@/CAREUI/icons/CareIcon";
@@ -17,7 +17,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import {
@@ -40,7 +40,6 @@ import useFilters from "@/hooks/useFilters";
 import { query, request } from "@/lib/requests";
 import { AnalyticsConfigRead } from "@/types/analyticsConfig";
 import analyticsConfigApi from "@/types/analyticsConfigApi";
-import { cn } from "@/lib/utils";
 
 function EmptyState() {
   const { t } = useTranslation();
@@ -73,7 +72,7 @@ const RenderCard = ({
   const { t } = useTranslation();
 
   return (
-    <div className="md:hidden space-y-4 px-4">
+    <div className="md:hidden space-y-4">
       {isLoading ? (
         <CardGridSkeleton count={5} />
       ) : configs.length === 0 ? (
@@ -259,7 +258,7 @@ export default function AnalyticsConfigList() {
     queryFn: query.debounced(analyticsConfigApi.listAnalytics, {
       queryParams: {
         limit: resultsPerPage,
-        offset: ((qParams.page ?? 1) - 1) * resultsPerPage,
+        offset: (Number(qParams.page ?? 1) - 1) * resultsPerPage,
         name: qParams.name,
       },
     }),
@@ -279,7 +278,7 @@ export default function AnalyticsConfigList() {
   const configs = response?.results || [];
 
   const handleEdit = (id: string) => {
-    navigate(`/admin/analytics_config/${id}/edit`);
+    navigate({ to: `/admin/analytics_config/${id}/edit` });
   };
 
   const handleArchive = (id: string) => {
@@ -296,13 +295,13 @@ export default function AnalyticsConfigList() {
   };
 
   const handleCreate = () => {
-    navigate("/admin/analytics_config/create");
+    navigate({ to: "/admin/analytics_config/create" });
   };
 
   return (
     <Page title={t("analytics_config")} hideTitleOnPage>
-      <div className="container mx-auto px-4 py-6">
-        <div className="mb-4 px-4 md:px-0">
+      <div className="container mx-auto py-6">
+        <div className="mb-4">
           <div className="mb-2">
             <h1 className="text-2xl font-bold">{t("analytics_config")}</h1>
             <p className="text-gray-600">
@@ -312,10 +311,10 @@ export default function AnalyticsConfigList() {
 
           <div className="mt-8 mb-4 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="relative w-full sm:max-w-md">
-              <Search className="absolute left-2 top-2.5 size-4 text-gray-500" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-gray-500" />
               <Input
                 placeholder={t("search_analytics_configs")}
-                className="pl-10 w-full"
+                className="pl-9 w-full"
                 value={qParams.name || ""}
                 onChange={(e) => updateQuery({ name: e.target.value })}
               />
@@ -363,10 +362,7 @@ export default function AnalyticsConfigList() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
-            <AlertDialogAction
-              onClick={confirmArchive}
-              className={cn(buttonVariants({ variant: "destructive" }))}
-            >
+            <AlertDialogAction onClick={confirmArchive} variant="destructive">
               {t("archive")}
             </AlertDialogAction>
           </AlertDialogFooter>

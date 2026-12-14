@@ -1,6 +1,5 @@
-import { useQuery } from "@tanstack/react-query";
 import { Search } from "lucide-react";
-import { useNavigate } from "raviger";
+import { useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "@/hooks/useTranslation";
 
 import CareIcon from "@/CAREUI/icons/CareIcon";
@@ -111,13 +110,13 @@ export default function AnalyticsList({
   const configs = response?.results || [];
 
   const handleView = (id: string) => {
-    navigate(`/${contextType}/${contextId}/analytics/${id}`);
+    navigate({ to: `/${contextType}/${contextId}/analytics/${id}` });
   };
 
   return (
     <Page title={t("analytics")} hideTitleOnPage>
-      <div className="container mx-auto px-4 py-6">
-        <div className="mb-4 px-4 md:px-0">
+      <div className="container mx-auto py-6">
+        <div className="mb-4">
           <div className="mb-2">
             <h1 className="text-2xl font-bold">{t("analytics")}</h1>
             <p className="text-gray-600">{t("view_facility_analytics")}</p>
@@ -125,10 +124,10 @@ export default function AnalyticsList({
 
           <div className="mt-8 mb-4">
             <div className="relative w-full sm:max-w-md">
-              <Search className="absolute left-2 top-2.5 size-4 text-gray-500" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-gray-500" />
               <Input
                 placeholder={t("search_analytics_configs")}
-                className="pl-10 w-full"
+                className="pl-9 w-full"
                 value={qParams.name || ""}
                 onChange={(e) => updateQuery({ name: e.target.value })}
               />

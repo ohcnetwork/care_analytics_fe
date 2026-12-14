@@ -1,7 +1,7 @@
-import { QueryParam, setQueryParamsOptions, useQueryParams } from "raviger";
 import { useEffect, useState } from "react";
 import { useTranslation } from "@/hooks/useTranslation";
 
+import { SetQueryParamsOptions, useQueryParams } from "@/lib/queryParams";
 import { cn } from "@/lib/utils";
 
 import GenericFilterBadge from "@/CAREUI/display/FilterBadge";
@@ -21,7 +21,7 @@ interface FilterBadgeProps {
 }
 
 /**
- * A custom hook wrapped around raviger's `useQueryParams` hook to ease handling
+ * A custom hook wrapped around `useQueryParams` (`@/lib/queryParams`) to ease handling
  * of pagination and filters.
  */
 export default function useFilters({
@@ -44,15 +44,15 @@ export default function useFilters({
     params?: string[];
   }>({ value: false });
 
-  const updateCache = (query: QueryParam) => {
+  const updateCache = (query: Record<string, unknown>) => {
     if (disableCache) return;
     const blacklist = FILTERS_CACHE_BLACKLIST.concat(cacheBlacklist);
     FiltersCache.set(query, blacklist);
   };
 
   const setQueryParams = (
-    query: QueryParam,
-    options?: setQueryParamsOptions
+    query: Record<string, unknown>,
+    options?: SetQueryParamsOptions
   ) => {
     query = FiltersCache.utils.clean(query);
     _setQueryParams(query, { ...options, replace: true });
@@ -256,7 +256,7 @@ export default function useFilters({
         )}
       >
         <PaginationComponent
-          cPage={qParams.page}
+          cPage={Number(qParams.page) || 1}
           defaultPerPage={limit}
           data={{ totalCount }}
           onChange={(page) => updatePage(page)}

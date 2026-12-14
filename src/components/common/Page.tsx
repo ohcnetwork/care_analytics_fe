@@ -1,3 +1,4 @@
+import { ANALYTICS_SCOPE } from "@/lib/scope";
 import { cn } from "@/lib/utils";
 
 import PageTitle, { PageTitleProps } from "@/components/common/PageTitle";
@@ -13,8 +14,8 @@ interface PageProps extends PageTitleProps {
 
 export default function Page(props: PageProps) {
   return (
-    <div className={cn("md:px-6 py-0", props.className)}>
-      <div className="flex flex-col justify-between gap-2 px-3 md:flex-row md:items-center md:gap-6 md:px-0">
+    <div className={cn(ANALYTICS_SCOPE, "py-0", props.className)}>
+      <div className="flex flex-col justify-between gap-2 md:flex-row md:items-center md:gap-6">
         <PageTitle
           changePageMetadata={props.changePageMetadata}
           title={props.title}

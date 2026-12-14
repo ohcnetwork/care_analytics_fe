@@ -4,12 +4,13 @@ import { CardGridSkeleton } from "@/components/common/SkeletonLoading";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import useFilters from "@/hooks/useFilters";
-import { useAnalyticsConfigList } from "@/lib/utils";
+import { ANALYTICS_SCOPE } from "@/lib/scope";
+import { cn, useAnalyticsConfigList } from "@/lib/utils";
 import {
   AnalyticsConfigRead,
   AnalyticsContextType,
 } from "@/types/analyticsConfig";
-import { navigate } from "raviger";
+import { useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "@/hooks/useTranslation";
 
 export const OrganizationAnalytics = ({
@@ -20,6 +21,7 @@ export const OrganizationAnalytics = ({
   navOrganizationId?: string;
 }) => {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const { qParams, updateQuery, Pagination, resultsPerPage } = useFilters({
     limit: 15,
     disableCache: true,
@@ -37,10 +39,10 @@ export const OrganizationAnalytics = ({
     const baseUrl = navOrganizationId
       ? `/organization/${navOrganizationId}/children/${contextId}`
       : `/organization/${contextId}`;
-    navigate(`${baseUrl}/analytics/${itemId}`);
+    navigate({ to: `${baseUrl}/analytics/${itemId}` });
   };
   return (
-    <div className="space-y-6">
+    <div className={cn(ANALYTICS_SCOPE, "space-y-6")}>
       <div className="flex justify-between items-center flex-wrap">
         <div className="mt-1 flex flex-col justify-start space-y-2 md:flex-row md:justify-between md:space-y-0">
           <EntityBadge
